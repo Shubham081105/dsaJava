@@ -10,23 +10,35 @@ public class GroupAnagram {
     * Time Complexity:O(N*KLogK)
     * Space Complexity:O(N*k)*/
     public List<List<String>> groupAnagrams(String[] strs) {
+//        HashMap<String,List<String>> map=new HashMap<>();
+//        for(String s:strs){
+//            char[] arr=s.toCharArray();
+//            Arrays.sort(arr);
+//            String key=new String(arr);
+//            if(map.containsKey(key)){
+//                map.get(key).add(s);
+//            }else{
+//                List<String> temp=new ArrayList<>();
+//                temp.add(s);
+//                map.put(key,temp);
+//            }
+//        }
+//        List<List<String>> ans=new ArrayList<>();
+//        for(List<String> list:map.values()){
+//            ans.add(list);
+//        }
+//        return ans;
         HashMap<String,List<String>> map=new HashMap<>();
         for(String s:strs){
-            char[] arr=s.toCharArray();
-            Arrays.sort(arr);
-            String key=new String(arr);
-            if(map.containsKey(key)){
-                map.get(key).add(s);
-            }else{
-                List<String> temp=new ArrayList<>();
-                temp.add(s);
-                map.put(key,temp);
-            }
+            helper(s,map);
         }
-        List<List<String>> ans=new ArrayList<>();
-        for(List<String> list:map.values()){
-            ans.add(list);
+        return new ArrayList<>(map.values());
+    }
+    private void helper(String s,HashMap<String,List<String>> map){
+        int[] countArr=new int[26];
+        for(char c:s.toCharArray()){
+            countArr[c-'a']++;
         }
-        return ans;
+        map.computeIfAbsent(Arrays.toString(countArr),arr->new ArrayList<>()).add(s);
     }
 }

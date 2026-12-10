@@ -20,7 +20,7 @@ public class LongestConsecutiveSequence {
             int count=0;
             if(!set.contains(a-1)){
                 int temp=a;
-                while(set.contains(temp++)){
+                while(set.contains(temp+count)){
                     count++;
                 }
             }

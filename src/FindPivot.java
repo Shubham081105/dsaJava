@@ -1,0 +1,17 @@
+public class FindPivot {
+    public int pivotIndex(int[] nums) {
+        int rightSum=0;
+        for(int a:nums){
+            rightSum+=a;
+        }
+        int leftSum=0;
+        for(int i=0;i<nums.length;i++){
+            if(leftSum==rightSum-nums[i]){
+                return i;
+            }
+            leftSum+=nums[i];
+            rightSum-=nums[i];
+        }
+        return -1;
+    }
+}

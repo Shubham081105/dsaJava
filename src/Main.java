@@ -27,4 +27,19 @@ void main() {
             .distinct()
             .skip(1)
             .findFirst().orElse(null);
+    Map<Integer,Long> countPerAge=employeeList.stream()
+            .collect(Collectors.groupingBy(Employee::getAge,Collectors.counting()));
+    System.out.println(countPerAge);
+    Map<Integer,List<String>> empMap=employeeList.stream()
+            .collect(Collectors.groupingBy(Employee::getAge,Collectors.mapping(Employee::getName,Collectors.toList())));
+    Map<Integer,Optional<Employee>> highestEmpByAge=employeeList.stream()
+            .collect(Collectors.groupingBy(Employee::getAge,Collectors.maxBy(Comparator.comparingInt(Employee::getSalary))));
+    Map<String, Integer> nameToSalary = employeeList.stream()
+            .collect(Collectors.toMap(
+                    Employee::getName,
+                    Employee::getSalary,
+                    (oldVal, newVal) -> newVal
+            ));
+    System.out.println(nameToSalary);
+    System.out.println(highestEmpByAge);
 }
